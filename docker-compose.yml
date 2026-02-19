@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: medmon_postgres
+    environment:
+      POSTGRES_USER: medmon
+      POSTGRES_PASSWORD: medmon_pw
+      POSTGRES_DB: medmon_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
